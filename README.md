@@ -4,14 +4,20 @@ Group chats are bad at picking a time. Each person gets an **Imp** — an agent 
 
 Two surfaces:
 
-- **iOS app** — set up your Imp, give it calendar access, go **Down** (live map of friends who are free to hang), read the chats your Imp has had.
+- **iOS app** — set up your Imp, give it calendar access, go **Down** (live map of friends who are free to hang), read Plots and Imp threads.
 - **iMessage extension** — send a Plot into a group chat and watch live status.
 
 Backend is [Convex](https://convex.dev) (database, auth, realtime, agents). On-device intelligence is [Apple Foundation Models](https://developer.apple.com/documentation/foundationmodels). Times are picked by a deterministic solver, not a model.
 
 ## Status
 
-Documentation only. Implementation starts at Wave 1 on `BOARD.md`.
+v1 board cards are implemented (see `BOARD.md`). Host + Messages extension build on Xcode 27 beta. Convex schema and functions typecheck; tests are `npm test`.
+
+Still needed on a human machine:
+
+- `npx convex login` then a named cloud project (this repo was pushed to anonymous local `http://127.0.0.1:3212`)
+- Apple Developer team for Sign in with Apple
+- `GMI_API_KEY` in Convex env for Convoy Imp (tick still runs the solver without it). Optional `GMI_MODEL` (default `openai/gpt-5.6-luna`). Do not use gpt-4o-mini.
 
 ## For agents
 

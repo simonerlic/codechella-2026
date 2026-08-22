@@ -70,6 +70,7 @@ Shared code compiles into both targets. Deployment URL via `Dev/Env.swift` + `Pr
 | Backend | Convex | custom Node, Firebase, CloudKit as source of truth |
 | Auth | Sign in with Apple → `@convex-dev/auth` | Auth0, Clerk, passwords |
 | Device language | Foundation Models `SystemLanguageModel` | cloud LLM on calendar |
+| Convoy language | GMI Cloud OpenAI-compatible API (`openai/gpt-5.6-luna`) | OpenAI/Anthropic direct; gpt-4o-mini; second Device Imp cloud LLM |
 | Server language | `@convex-dev/agent` in Convex actions | hand-rolled chat table |
 | Times | `solver` (interval intersection) | LLM-picked timestamps |
 | Calendar | EventKit, on-device | CalDAV upload |
@@ -123,11 +124,11 @@ Do not trust client-supplied `userId` to skip these checks.
 - Sets `userId` to the caller's user. If another user already bound that triple, fail.
 - After bind, friendship edges are upserted between this user and every other bound participant on the Plot.
 
-**Message URL:** `plottingwithfriends://plot/{plotId}` on `MSMessage.url`. Session: `MSSession` so later inserts update the same bubble.
+**Message URL:** `plottingwithfriends://plot/{plotId}` on `MSMessage.url`, optional `?prompt=` for the plan so the bubble can paint without Convex. Session: `MSSession` so later inserts update the same bubble.
 
-**Live layout:** extension subscribes to `plots.get` + participant counts. Same Signal StatusSlab as the app.
+**Live layout:** first paint is local (UIKit Signal slab: status word + prompt from the URL). `contentSizeThatFits` must not snapshot ink compose — that reads as an empty bubble on dark Messages. Convex `plots.get` is an upgrade (counts, proposed/locked time) after auth. Transcript type is inset past the iMessage app-icon overlay (`Signal.Space.bubbleIcon`). Status fill is plotting `hot` / locked `lime` / cancelled `ink`. Compact with a selected Plot message is this live slab; expanded is the status drawer (status, counts, prompt if the payload is a time, `OPEN IN APP`). Compose is only when no Plot message is selected. RSVP is host-only.
 
-**No app:** `MSMessageTemplateLayout` with a pre-rendered Signal image, caption `PLOTTING`, subcaption the prompt. Image is a slab asset, not a cartoon.
+**No app:** `MSMessageTemplateLayout` with a pre-rendered Signal image, caption the status word (`PLOTTING` at send; live layout is what updates for installed users), subcaption the plan (slot or prompt). Image is a slab asset with **no type in the top-leading corner**. Not a cartoon.
 
 The extension does not run Device Imp or EventKit. Unbriefed users see "open the app so your imp can read your week."
 
@@ -156,6 +157,7 @@ Two halves. Neither sees the other's private data beyond the Brief.
 - Load Briefs for all participants with `rsvp` in `briefed | agreed`.
 - Ignore `declined`.
 - Intersect free windows (or complement of busy within `plots.windowStart/End`).
+- Subtract `users.standingBusy` expanded into that window (local time, that user's `timeZone`).
 - Apply constraints that are machine-checkable: `noMornings` strips intervals before local 12:00 (use a fixed timezone per user later; v1: **America/Los_Angeles** for everyone unless `users.timeZone` is set — add `users.timeZone` IANA string, default device tz uploaded with the Brief).
 - Return the **top 5** slots of duration 2 hours (default; `plots.durationMin` default 120) ranked by earliest start, then longest overlap.
 - Empty list is valid: Convoy Imps must not Lock; they say the briefs do not overlap.
@@ -174,6 +176,7 @@ The solver is a query or internal mutation that **does not call an LLM**.
   - `suggestActivity` — string, no time fields
 - Scheduling: when a Brief upserts or a participant binds, an internal mutation schedules `convoy.tick(plotId)` (debounce 5s). Tick: run solver, feed results, let agents take a bounded number of steps.
 - Humans read the thread via a query that lists agent messages for `plots.threadId`.
+- LLM: GMI Cloud serverless chat completions at `https://api.gmi-serving.com/v1`. Convex env `GMI_API_KEY` (never the iOS client). Default model `openai/gpt-5.6-luna`; optional `GMI_MODEL` override. Do not use `gpt-4o-mini`. If the key is unset, `tick` still runs the solver and skips model steps.
 
 **Time picking:** if the model emits a timestamp the solver did not return, the tool throws. The Thread may contain the error as a system line; do not Lock.
 
@@ -186,18 +189,28 @@ Convex schema. All times unix ms. Validators use `v.literal` for enums.
 | Field | Type | Notes |
 |---|---|---|
 | `authSubject` | string | Convex identity subject; unique |
-| `displayName` | string | from Apple fullName or "friend" |
+| `displayName` | string | Apple fullName when SIWA sends it (first grant only); else "friend" until the user edits it |
 | `impPersona` | string | one line |
 | `vibeTags` | `vibeTag[]` | closed set |
 | `shareEventNames` | boolean | default false |
 | `timeZone` | string | IANA |
 | `avatarColor` | `"lime" \| "hot" \| "blue"` | assigned, not user-picked in v1 |
+| `image` | string? | Convex `_storage` id for a user-picked square photo. Not from Sign in with Apple (SIWA has no photo). |
 | `setupComplete` | boolean | |
+| `standingBusy` | `{ days: number[], startMin: number, endMin: number }[]?` | recurring busy; optional |
 | `createdAt` | number | |
 
 Indexes: `by_authSubject` (`authSubject`).
 
+Convex Auth (`@convex-dev/auth`) owns additional optional fields on `users` and extra `auth*` tables. Merge, do not replace, the product `users` fields. Include `authTables` from the library, then extend `users` with the fields above (and `by_authSubject`). Allowed extra user fields from the library: optional `name`, `image`, `email`, `emailVerificationTime`, `phone`, `phoneVerificationTime`, `isAnonymous`. Library indexes `email` and `phone` may stay. Product code still keys our profile by `authSubject` (Apple `sub` / Convex identity subject) and uses `getAuthUserId` / `ctx.auth.getUserIdentity()` — never a client-supplied `userId`.
+
 `vibeTag` = `food | walk | outside | inside | late | daytime | cheap | anything | small-group | active`.
+
+`standingBusy` is a standing block list (max 8). `days` are JS weekdays `0–6` (Sun–Sat) in `users.timeZone`. `startMin` / `endMin` are minutes from local midnight (`startMin` 0–1439, `endMin` 1–1440). If `endMin` < `startMin`, the block wraps past midnight. Empty or omitted means no standing busy. The Imp tab edits this via `users.updateImp`. Brief upsert unions expanded standing intervals into `busy` (and subtracts them from `free` when free is set). The **solver** also subtracts standing busy from free windows so a Brief that was not rebuilt still honors a new block.
+
+### Convex Auth tables
+
+Include `authTables` from `@convex-dev/auth/server` as the library defines them (`authSessions`, `authAccounts`, `authRefreshTokens`, `authVerificationCodes`, `authVerifiers`, `authRateLimits`, plus the `users` base). Do not duplicate sessions in a homemade JWT table. Do not add Auth0/Clerk tables.
 
 ### `briefs`
 
@@ -224,7 +237,7 @@ Indexes: `by_user` (`userId`).
 | Field | Type |
 |---|---|
 | `prompt` | string |
-| `title` | string? | derived; first 24 chars of prompt is fine |
+| `title` | string? | derived copy of `prompt`. Do not slice to 24 characters. List/get views expose `prompt` as `title` so old truncated rows still display in full. |
 | `status` | `"plotting" \| "locked" \| "cancelled"` |
 | `createdBy` | `Id<"users">` |
 | `conversationKey` | string? | iMessage |
@@ -234,10 +247,13 @@ Indexes: `by_user` (`userId`).
 | `proposedSlot` | `{ start, end }?` |
 | `lockedSlot` | `{ start, end }?` |
 | `lockedActivity` | string? |
+| `place` | string? | meeting place text, not coordinates. max 80 |
 | `threadId` | string? | agent thread |
 | `createdAt` | number |
 
 Indexes: `by_creator` (`createdBy`), `by_conversationKey` (`conversationKey`), `by_status` (`status`) — prefer participant-based listing over `by_status` global.
+
+`place` is optional meeting-place text, never coordinates. Create mutations accept it. Creator `setPlace` while `plotting`: trim, max 80 characters; empty clears.
 
 ### `plotParticipants`
 
@@ -248,6 +264,7 @@ Indexes: `by_creator` (`createdBy`), `by_conversationKey` (`conversationKey`), `
 | `conversationKey` | string? |
 | `imessageParticipantId` | string? |
 | `rsvp` | `"invited" \| "briefed" \| "agreed" \| "declined"` |
+| `dismissedAt` | number? | hide from this user's `listMine` |
 | `createdAt` | number |
 
 Indexes:
@@ -256,7 +273,9 @@ Indexes:
 - `by_user` (`userId`)
 - `by_imessage` (`conversationKey`, `imessageParticipantId`)
 
-Listing "my Plots" = `plotParticipants.by_user` then fetch plots by id. Never `plots.collect()`.
+Listing "my Plots" = `plotParticipants.by_user` then fetch plots by id. Skip rows with `dismissedAt` set. Never `plots.collect()`.
+
+`plots.dismissMine({ plotId })`: caller is a bound participant; Plot status is `locked` or `cancelled` (not `plotting`); sets this participant's `dismissedAt`. Does not patch the Plot, other participants, friendships, or the Thread.
 
 ### `friendships`
 
@@ -298,11 +317,15 @@ Use `@convex-dev/agent` tables as the component provides. Do not duplicate messa
 
 Names are targets for Wave 1–5 cards. Signature intent, not final TypeScript.
 
-**users:** `getMe`, `completeSetup`, `updateImp`
+**users:** `getMe`, `completeSetup`, `updateImp` (`persona`, `vibeTags`, `standingBusy`, `displayName`), `generateAvatarUploadUrl`, `setAvatar`
 
-**briefs:** `upsert` (self), `getMine`
+Display name: Apple `fullName` is only on the first SIWA grant. The client caches a non-placeholder name in the App Group and resends it. `updateImp({ displayName })` overwrites (trim, max 40). Never persist Apple `sub` as a name. Never treat email as the display name.
 
-**plots:** `createFromApp`, `createFromMessage` (conversationKey + participant ids), `get`, `listMine`, `cancel`, `lock` (internal; Convoy tool)
+Photo: `generateAvatarUploadUrl` (caller only) → client POSTs JPEG → `setAvatar({ storageId })` stores the id on `users.image` and deletes the previous file if any. `getMe` / `plotParticipants.listForPlot` resolve `imageUrl` via `ctx.storage.getUrl`. No contact upload; no iCloud profile scrape.
+
+**briefs:** `upsert` (self; unions standing busy), `getMine`
+
+**plots:** `createFromApp`, `createFromMessage` (conversationKey + participant ids, optional `place`), `get`, `listMine`, `cancel`, `setPlace` (creator, while plotting), `dismissMine`, `lock` (internal; Convoy tool)
 
 **plotParticipants:** `bindMe`, `setRsvp`, `listForPlot`
 
@@ -315,6 +338,8 @@ Names are targets for Wave 1–5 cards. Signature intent, not final TypeScript.
 **convoy:** internal `tick`; tools as above; `listThread` query
 
 **crons:** `purgeExpiredPresence`
+
+**demo:** internal `seed({ userId, geohash? })` — cloud **dev** fixture only. Inserts fictional users keyed `demo:{userId}:{slug}`, friendships, two Plots (locked + plotting) with scripted `@convex-dev/agent` thread messages, and presence (geohash, 45 min TTL). Idempotent. Not a public mutation. No new tables. No lat/lng.
 
 All public queries/mutations: auth required except none. There is no unauthenticated Plot fetch; the bubble's live layout runs as the signed-in user. Template layout is a static snapshot, not a public query.
 

@@ -70,10 +70,11 @@ Thread Imp names: `label`. Thread body: `body`.
 | `blockH` | 56 (BlockButton, single-line slab) |
 | `blockH2` | 88 (status slab with two lines) |
 | `chip` | 24 |
+| `bubbleIcon` | 40 | iMessage app-icon overlay; PlotBubble type starts after this |
 
 Flush is allowed: two slabs of different color with **0** gap. Same-color slabs must have a `gutter` or they read as one.
 
-Safe area: slabs may go under the status bar (type must not). Bottom tab bar is a 56 pt ink or paper slab; content ends above it.
+Safe area: slabs may go under the status bar (type must not). Bottom tab bar **fill** goes to the screen edge through the home-indicator inset; type sits in a `blockH` row above that inset. Content ends above the bar.
 
 ## Motion
 
@@ -81,6 +82,7 @@ Safe area: slabs may go under the status bar (type must not). Bottom tab bar is 
 - No `.spring`, no bounce, no symbol effects that pulse forever.
 - Down toggle: the top slab **swaps fill** ink ↔ lime. Do not crossfade the map.
 - Tab switch: instant. No sliding page curl.
+- Plot swipe-to-delete: the StatusSlab translates horizontally 120ms `easeOut`. Revealed action is a flush hot `DELETE` slab, not system `swipeActions` / List chrome.
 
 ## Components (allowed inventory)
 
@@ -97,6 +99,7 @@ Build these in `Shared/Design/`. Do not add a component to this list without a d
 - Height at least `blockH2`, full width.
 - Fill encodes status: plotting `hot`, locked `lime`, cancelled `ink`, Down-on `lime`, Down-off `ink`.
 - Content: `label` status word + `title` or `displayL` payload.
+- Prompt payload is the full prompt string. Wrap on Plot detail. Height-capped surfaces (Plots list: two lines; PlotBubble: two lines) use tail ellipsis (`…`). Do not pre-slice the string.
 
 ### ImpTranscript
 
@@ -104,6 +107,11 @@ Build these in `Shared/Design/`. Do not add a component to this list without a d
 - Each row: `label` (imp name) then `body`.
 - Tool/solver lines are `meta` ("solver: sat 16:00–18:00").
 - No avatars. No timestamps per line; a `meta` day break is enough.
+
+### People square (Plot detail)
+
+- Square `blockH`, radius 0. Photo clipped to a rectangle if set; else `avatarColor` fill + initial in `label`.
+- Given name in `label` under the square (paper on ink). Not a circular avatar. Not a teardrop.
 
 ### MapChip
 
@@ -113,8 +121,12 @@ Build these in `Shared/Design/`. Do not add a component to this list without a d
 
 ### PlotBubble (extension)
 
-- Live layout is a StatusSlab. Same colors as Plot detail.
-- Template/compact: a raster of a StatusSlab (asset or snapshot). Do not use the default `MSMessageTemplateLayout` image as a cartoon sticker.
+- Live layout is a StatusSlab. Same colors as Plot detail (plotting `hot`, locked `lime`, cancelled `ink`).
+- Payload is the plan: locked or proposed time (`displayL`, day token in meta), else the prompt (`title`). Do not fall back to the word `plot`.
+- Transcript: status word and payload are **horizontally centered**. Status word is vertically centered with the app-icon overlay. Keep a `pad` inset so type is not flush to the bubble edge; it must still clear the overlay. Do not put labels in the top-leading corner of the template image either.
+- Compact with a selected Plot is still this live slab, not compose.
+- Tap expanded: a status drawer (StatusSlab + counts + prompt if the payload is a time + `OPEN IN APP`), not a dead bubble and not the compose form.
+- Template/compact: a raster of a Signal slab (asset or snapshot) with **no top-leading type**. Caption carries the status word. Subcaption is the plan (slot or prompt). Do not use the default `MSMessageTemplateLayout` image as a cartoon sticker.
 
 ### FieldSlab
 
@@ -124,10 +136,13 @@ Build these in `Shared/Design/`. Do not add a component to this list without a d
 ### TabBar
 
 - Custom. Three equal slabs. Selected tab: `lime` fill + `ink` label. Unselected: `ink` fill + `paper` label (or the inverse if the screen is paper — pick one per app: **root tab bar is always ink with lime selected**).
+- Each slab is `blockH` of type plus the home-indicator inset of the same fill. The bar is flush with the physical bottom. Labels are vertically centered in the slab (they still sit above the home indicator). The extra inset is still a hit target.
 
 ### SwitchSlab
 
 - The Down control is the top StatusSlab, not `Toggle`. The whole slab is the hit target.
+- Off: status word `DOWN`, payload `TAP IF YOU'RE DOWN` (`displayL`).
+- On: status word `DOWN`, payload `YOU ARE DOWN` (`displayL`), TTL as meta.
 
 ## Copy in UI
 
@@ -160,18 +175,24 @@ UITabBar appearance defaults left as-is
 
 **Gate** — full ink. Centered `displayL` "PLOT" in paper. Bottom `BlockButton` lime "SIGN IN".
 
-**Down off** — map full bleed. Top StatusSlab ink "DOWN". Tab bar ink.
+**Down off** — map full bleed, camera on you. Top StatusSlab ink `DOWN` / `TAP IF YOU'RE DOWN`. Tab bar ink.
 
-**Down on** — same, top StatusSlab lime "YOU ARE DOWN" + `meta` TTL. Your chip hot.
+**Down on** — same, top StatusSlab lime `DOWN` / `YOU ARE DOWN` + `meta` TTL. Your chip hot.
 
-**Plots** — paper screen. Stack of StatusSlabs, `gutter` 8.
+**Plots** — paper screen. Stack of StatusSlabs, `gutter` 8. Cancelled under `HISTORY`. Swipe left on locked/cancelled: hot `DELETE` under the slab.
+
+**Plot detail** — ink. Header `BACK` only. StatusSlab, people squares, ImpTranscript. Bottom `AGREE`/`DECLINE` pair and/or creator `CANCEL PLOT`.
+
+**Imp** — ink screen. Section labels in `label` paper. Persona, vibe, calendar, standing as separate groups with `gutter`. No thread list.
 
 **Thread** — ink screen. ImpTranscript paper/ink rows. Bottom action slabs if any.
 
-**Compose (iMessage)** — ink. FieldSlab + lime `PLOT`.
+**Compose (iMessage)** — ink. Label `PLOT` + body `one sentence. imps pick a time.`, then FieldSlab, lime `PLOT`. Respect the iMessage presentation safe area so the field is not under the grabber. Compact compose may omit the two-line header but still insets the field.
+
+**Bubble drawer (iMessage expanded)** — StatusSlab with the plan as payload, counts, prompt if the payload is a time, `OPEN IN APP`. Not compose.
 
 ## Asset notes
 
-App icon (when we make one): square Signal slab, lime on ink, no rounded-rect *content* even though iOS will mask the icon. Wordmark not required on the icon; a square lime field is enough.
+App icon: square Signal slab, **ink fill**, lime lowercase `plot` wordmark (SF Pro condensed, no rounded-rect *content* even though iOS will mask the icon). Same mark for the host and the Messages extension (iMessage drawer + bubble overlay). Radius 0.
 
 Do not generate marketing mockups that contradict this file. This file wins.

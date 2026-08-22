@@ -23,6 +23,8 @@ These words are canonical. Agents use them in code, copy, schema comments, and b
 | **Bubble** | The iMessage compact/live view of a Plot. Still a slab, not a rounded iMessage card we restyle poorly. |
 | **Host app** | The iOS application target. Tabs: Down, Plots, Imp. |
 | **Extension** | The iMessage app extension target. Compose + live status. |
+| **Standing block** | Recurring local-time busy window on the Imp (weekdays + start/end minutes). Always busy, independent of calendar. Stored on `users.standingBusy`. |
+| **Place** | Optional text for where a Plot happens ("dolores park"). Not GPS, not an EventKit location, not Down. Stored on `plots.place`. |
 | **App Group** | Shared container + keychain access group used so host and extension share Convex auth. |
 | **Overseer** | The coordinating agent. Owns `BOARD.md` status `done`, doc changes, and spawning workers. |
 | **Card** | One row in `BOARD.md` (`PWF-NNN`). The unit of work. |

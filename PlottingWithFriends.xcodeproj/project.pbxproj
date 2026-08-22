@@ -1,0 +1,598 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		06431C2CC328DDF85FB4AAAA /* EventKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A81287445F3F00BF989ED808 /* EventKit.framework */; };
+		26B1EBAE93E5469D1ACB376E /* ConvexMobile in Frameworks */ = {isa = PBXBuildFile; productRef = 526A81EFBE3B27C9C531C265 /* ConvexMobile */; };
+		2939C4C88D1D2EB7220DA79D /* ConvexMobile in Frameworks */ = {isa = PBXBuildFile; productRef = 595067592DB544053CBB69F3 /* ConvexMobile */; };
+		C827A7A1BAE04FC74354008C /* Messages.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1FF18E579AF854DE5FF823FD /* Messages.framework */; };
+		F8E8AC2CAC0EE5C85DAD0694 /* MessagesExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FDC1480093B888A5994E21D8 /* MessagesExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C6339880C7564D003C38809F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33CE293A300B577DC44E92DD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EB3AAFB8EE0A7E6063B9DA73;
+			remoteInfo = MessagesExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7AD4A15B868F310252FBC847 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F8E8AC2CAC0EE5C85DAD0694 /* MessagesExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1FF18E579AF854DE5FF823FD /* Messages.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Messages.framework; path = System/Library/Frameworks/Messages.framework; sourceTree = SDKROOT; };
+		A81287445F3F00BF989ED808 /* EventKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = EventKit.framework; path = System/Library/Frameworks/EventKit.framework; sourceTree = SDKROOT; };
+		F597956A0D853969AC1066E7 /* PlottingWithFriends.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PlottingWithFriends.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FDC1480093B888A5994E21D8 /* MessagesExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MessagesExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		E6E946C990CE61BDBD107A22 /* Exceptions for "App" folder in "PlottingWithFriends" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 0875DCDF370BED5A336FCB42 /* PlottingWithFriends */;
+		};
+		FBC7B7EE645DE90E2F7D803C /* Exceptions for "MessagesExtension" folder in "MessagesExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = EB3AAFB8EE0A7E6063B9DA73 /* MessagesExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		85B10E2D6FF68FE87F3FCD17 /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				E6E946C990CE61BDBD107A22 /* Exceptions for "App" folder in "PlottingWithFriends" target */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		97A0A55E6C799E72AB63A753 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		AB6171F0D874DBC58014CCEE /* Dev */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Dev;
+			sourceTree = "<group>";
+		};
+		B75E16B1E6249F8959923CD2 /* Prod */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Prod;
+			sourceTree = "<group>";
+		};
+		C66BE534F11331D63EF7B052 /* MessagesExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				FBC7B7EE645DE90E2F7D803C /* Exceptions for "MessagesExtension" folder in "MessagesExtension" target */,
+			);
+			path = MessagesExtension;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		2BFF0F35DC175A472AF905D0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2939C4C88D1D2EB7220DA79D /* ConvexMobile in Frameworks */,
+				C827A7A1BAE04FC74354008C /* Messages.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A8E3A02FED0F7B659DE9077E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				26B1EBAE93E5469D1ACB376E /* ConvexMobile in Frameworks */,
+				06431C2CC328DDF85FB4AAAA /* EventKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0AFC153DD3736B43398E2598 = {
+			isa = PBXGroup;
+			children = (
+				85B10E2D6FF68FE87F3FCD17 /* App */,
+				97A0A55E6C799E72AB63A753 /* Shared */,
+				C66BE534F11331D63EF7B052 /* MessagesExtension */,
+				AB6171F0D874DBC58014CCEE /* Dev */,
+				B75E16B1E6249F8959923CD2 /* Prod */,
+				22C8E70883145FE0D6A57DAF /* Frameworks */,
+				5303ED0B190246C95CEC70B2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		22C8E70883145FE0D6A57DAF /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A81287445F3F00BF989ED808 /* EventKit.framework */,
+				1FF18E579AF854DE5FF823FD /* Messages.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		5303ED0B190246C95CEC70B2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FDC1480093B888A5994E21D8 /* MessagesExtension.appex */,
+				F597956A0D853969AC1066E7 /* PlottingWithFriends.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0875DCDF370BED5A336FCB42 /* PlottingWithFriends */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FA37669CE54C57DAC693D2FB /* Build configuration list for PBXNativeTarget "PlottingWithFriends" */;
+			buildPhases = (
+				1C720722138825439759DFA7 /* Sources */,
+				F432E8A5638C2F9668A1A6FD /* Resources */,
+				A8E3A02FED0F7B659DE9077E /* Frameworks */,
+				7AD4A15B868F310252FBC847 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				94A5D86E05BC8BAB8040DF05 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				85B10E2D6FF68FE87F3FCD17 /* App */,
+				97A0A55E6C799E72AB63A753 /* Shared */,
+				AB6171F0D874DBC58014CCEE /* Dev */,
+				B75E16B1E6249F8959923CD2 /* Prod */,
+			);
+			name = PlottingWithFriends;
+			packageProductDependencies = (
+				526A81EFBE3B27C9C531C265 /* ConvexMobile */,
+			);
+			productName = PlottingWithFriends;
+			productReference = F597956A0D853969AC1066E7 /* PlottingWithFriends.app */;
+			productType = "com.apple.product-type.application";
+		};
+		EB3AAFB8EE0A7E6063B9DA73 /* MessagesExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 19F1C92D7A4A097EFCC35D08 /* Build configuration list for PBXNativeTarget "MessagesExtension" */;
+			buildPhases = (
+				D62B503436281ED153263A53 /* Sources */,
+				676A72DE207ABB7D41B2B827 /* Resources */,
+				2BFF0F35DC175A472AF905D0 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				97A0A55E6C799E72AB63A753 /* Shared */,
+				AB6171F0D874DBC58014CCEE /* Dev */,
+				B75E16B1E6249F8959923CD2 /* Prod */,
+				C66BE534F11331D63EF7B052 /* MessagesExtension */,
+			);
+			name = MessagesExtension;
+			packageProductDependencies = (
+				595067592DB544053CBB69F3 /* ConvexMobile */,
+			);
+			productName = MessagesExtension;
+			productReference = FDC1480093B888A5994E21D8 /* MessagesExtension.appex */;
+			productType = "com.apple.product-type.app-extension.messages";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		33CE293A300B577DC44E92DD /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0875DCDF370BED5A336FCB42 = {
+						ProvisioningStyle = Automatic;
+					};
+					EB3AAFB8EE0A7E6063B9DA73 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 48EB4B78642D3E55ED7F7810 /* Build configuration list for PBXProject "PlottingWithFriends" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 0AFC153DD3736B43398E2598;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				3A295B35C96630726DF6296B /* XCRemoteSwiftPackageReference "convex-swift" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5303ED0B190246C95CEC70B2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0875DCDF370BED5A336FCB42 /* PlottingWithFriends */,
+				EB3AAFB8EE0A7E6063B9DA73 /* MessagesExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		676A72DE207ABB7D41B2B827 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F432E8A5638C2F9668A1A6FD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1C720722138825439759DFA7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D62B503436281ED153263A53 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		94A5D86E05BC8BAB8040DF05 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EB3AAFB8EE0A7E6063B9DA73 /* MessagesExtension */;
+			targetProxy = C6339880C7564D003C38809F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		03DC85A0BE4F6CE09B72CEA3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				CODE_SIGN_ENTITLEMENTS = MessagesExtension/MessagesExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = KW38PQP7BK;
+				EXCLUDED_SOURCE_FILE_NAMES = Prod/Env.swift;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MessagesExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Plotting with Friends";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.plottingwithfriends.app.MessagesExtension;
+				PRODUCT_NAME = MessagesExtension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		10BF0F36666FF574F8D83099 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		215E41849A64791BDE6E6F71 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A2E1E73DCA2EC0C5C5AA30FD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				CODE_SIGN_ENTITLEMENTS = MessagesExtension/MessagesExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = KW38PQP7BK;
+				EXCLUDED_SOURCE_FILE_NAMES = Dev/Env.swift;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MessagesExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Plotting with Friends";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.plottingwithfriends.app.MessagesExtension;
+				PRODUCT_NAME = MessagesExtension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		BF72D2BC6A8804309D724B14 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/PlottingWithFriends.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = KW38PQP7BK;
+				ENABLE_PREVIEWS = YES;
+				EXCLUDED_SOURCE_FILE_NAMES = Prod/Env.swift;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Plotting with Friends";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "your imp reads this on-device. events do not leave the phone.";
+				INFOPLIST_KEY_NSCalendarsUsageDescription = "your imp reads this on-device. events do not leave the phone.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "friends see a neighborhood while you are down.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.plottingwithfriends.app;
+				PRODUCT_DISPLAY_NAME = "Plotting with Friends";
+				PRODUCT_NAME = PlottingWithFriends;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CADD3C9857F507AA9D23DBCA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/PlottingWithFriends.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = KW38PQP7BK;
+				ENABLE_PREVIEWS = YES;
+				EXCLUDED_SOURCE_FILE_NAMES = Dev/Env.swift;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Plotting with Friends";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "your imp reads this on-device. events do not leave the phone.";
+				INFOPLIST_KEY_NSCalendarsUsageDescription = "your imp reads this on-device. events do not leave the phone.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "friends see a neighborhood while you are down.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.plottingwithfriends.app;
+				PRODUCT_DISPLAY_NAME = "Plotting with Friends";
+				PRODUCT_NAME = PlottingWithFriends;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		19F1C92D7A4A097EFCC35D08 /* Build configuration list for PBXNativeTarget "MessagesExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				03DC85A0BE4F6CE09B72CEA3 /* Debug */,
+				A2E1E73DCA2EC0C5C5AA30FD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		48EB4B78642D3E55ED7F7810 /* Build configuration list for PBXProject "PlottingWithFriends" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				215E41849A64791BDE6E6F71 /* Debug */,
+				10BF0F36666FF574F8D83099 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FA37669CE54C57DAC693D2FB /* Build configuration list for PBXNativeTarget "PlottingWithFriends" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BF72D2BC6A8804309D724B14 /* Debug */,
+				CADD3C9857F507AA9D23DBCA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		3A295B35C96630726DF6296B /* XCRemoteSwiftPackageReference "convex-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/get-convex/convex-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.8.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		526A81EFBE3B27C9C531C265 /* ConvexMobile */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3A295B35C96630726DF6296B /* XCRemoteSwiftPackageReference "convex-swift" */;
+			productName = ConvexMobile;
+		};
+		595067592DB544053CBB69F3 /* ConvexMobile */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3A295B35C96630726DF6296B /* XCRemoteSwiftPackageReference "convex-swift" */;
+			productName = ConvexMobile;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 33CE293A300B577DC44E92DD /* Project object */;
+}

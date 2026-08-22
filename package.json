@@ -1,0 +1,22 @@
+{
+  "name": "plottingwithfriends",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Convex backend for Plotting with Friends",
+  "scripts": {
+    "dev": "convex dev",
+    "typecheck": "tsc --noEmit -p convex/tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "convex": "^1.31.2",
+    "convex-test": "^0.0.56",
+    "typescript": "^5.9.2",
+    "vitest": "^4.1.11"
+  },
+  "dependencies": {
+    "@convex-dev/agent": "^0.7.1",
+    "@convex-dev/auth": "^0.0.95",
+    "jose": "^6.2.10"
+  }
+}

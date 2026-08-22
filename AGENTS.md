@@ -82,7 +82,7 @@ No card → no code. "Small fix while I was here" still needs a card; ask the ov
 - All backend code under `convex/`.
 - Schema fields and indexes are specified in `docs/ARCHITECTURE.md`. Do not add tables in passing.
 - Auth checks: identity from Convex auth. Every document read/write that is not public-by-design must verify the caller is the owner or a Plot participant. Do not trust a client-supplied `userId` without matching identity.
-- LLM keys for Convoy Imp live in Convex env, never in the iOS client.
+- LLM keys for Convoy Imp live in Convex env (`GMI_API_KEY`), never in the iOS client.
 
 ## iOS implementation notes
 
