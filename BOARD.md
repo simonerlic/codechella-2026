@@ -20,7 +20,7 @@ Statuses: `backlog` | `ready` | `doing` | `blocked` | `review` | `done`
 | PWF-010 | Convex project + schema + indexes | doing | convex-010 | convex | PWF-001 |
 | PWF-011 | Convex Auth + Sign in with Apple | backlog | unassigned | convex | PWF-010 |
 | PWF-012 | Xcode workspace: host + extension + App Group | doing | ios-012 | ios | PWF-001 |
-| PWF-013 | Signal design system (tokens + core components) | backlog | unassigned | ios | PWF-012 |
+| PWF-013 | Signal design system (tokens + core components) | doing | ios-013 | ios | — |
 | PWF-020 | Imp setup flow | backlog | unassigned | ios | PWF-011, PWF-013 |
 | PWF-021 | Device Imp: Foundation Models + EventKit → Brief | backlog | unassigned | ios | PWF-010, PWF-020 |
 | PWF-022 | Manual Brief fallback grid | backlog | unassigned | ios | PWF-020 |
@@ -37,7 +37,7 @@ Statuses: `backlog` | `ready` | `doing` | `blocked` | `review` | `done`
 | PWF-052 | Bind iMessage participant ↔ user | backlog | unassigned | imessage | PWF-050, PWF-011 |
 | PWF-053 | Template layout fallback (no app) | backlog | unassigned | imessage | PWF-050 |
 
-Wave 1 unblocked now: **PWF-010** (convex) and **PWF-012** (ios), in parallel. Overseer flips PWF-011 → `ready` when 010 is `done`, and PWF-013 → `ready` when 012 is `done`.
+Wave 1 in parallel now: **PWF-010** (convex), **PWF-012** (ios workspace), **PWF-013** (Signal tokens; unblocked by overseer — writes only `Shared/Design/**`, 012 must not touch that tree). Overseer flips PWF-011 → `ready` when 010 is `done`. PWF-041 can start when 010 is `done`.
 
 ---
 
@@ -102,23 +102,23 @@ Wave 1 unblocked now: **PWF-010** (convex) and **PWF-012** (ios), in parallel. O
   - Convex SPM: `https://github.com/get-convex/convex-swift`.
   - Host launches to a placeholder ink slab (not default Hello World template chrome).
   - Extension target compiles (placeholder compose view ok).
-- Notes: Visual identity of placeholders must not introduce radius/borders. Full Signal components are PWF-013.
+- Notes: Visual identity of placeholders must not introduce radius/borders. Full Signal components are PWF-013. Do not write `Shared/Design/**` (ios-013 owns that tree). Prefer `PBXFileSystemSynchronizedRootGroup` for `App/`, `Shared/`, `MessagesExtension/` so 013 files compile when they land.
 
 ---
 
 ### PWF-013 — Signal design system
 
-- Status: backlog
-- Owner: unassigned
+- Status: doing
+- Owner: ios-013
 - Area: ios
-- Blocked by: PWF-012
-- Files: `Shared/Design/**` (`Signal.swift` colors, type, space, `BlockButton`, `StatusSlab`, `FieldSlab`, `TabBar`, `SwitchSlab` as specified)
+- Blocked by: —
+- Files: `Shared/Design/**` (`Signal.swift` colors, type, space, `BlockButton`, `StatusSlab`, `FieldSlab`, `TabBar`, `SwitchSlab` as specified). Do not edit `App/`, `MessagesExtension/`, or the xcodeproj.
 - DoD:
   - Tokens match `docs/VISUAL_IDENTITY.md` hex and names.
   - Radius 0, no shadow, no material.
-  - Host can show a debug gallery `#if DEBUG` of each component.
+  - `#if DEBUG` gallery view lives in `Shared/Design` (e.g. `DebugGallery.swift`) so the host can present it after PWF-012. Wiring the gallery into the host target is not required on this card.
   - Forbidden APIs from the visual doc do not appear in `Shared/Design`.
-- Notes: MapChip may live here or with PWF-031; if deferred, note it.
+- Notes: MapChip may live here or with PWF-031; if deferred, note it. Overseer unblocked this to run beside PWF-012; 012 uses disk-synced `Shared/` and must not write `Shared/Design/**`.
 
 ---
 
