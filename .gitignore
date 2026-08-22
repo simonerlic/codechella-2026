@@ -1,0 +1,36 @@
+# OS
+.DS_Store
+
+# Node / Convex toolchain
+node_modules/
+npm-debug.log*
+.env
+.env.local
+.env*.local
+
+# Convex local
+.convex/
+
+# Xcode
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.xcscmblueprint
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+build/
+.build/
+
+# SwiftPM
+.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
+App/Package.resolved
+.derivedData/
+
+# Secrets
+*.p8
+*.p12
+AuthKey_*.p8
