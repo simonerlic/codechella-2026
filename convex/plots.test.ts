@@ -107,6 +107,40 @@ test("createFromApp sets plotting, full title, defaults, creator invited", async
   expect(rows[0]?.imessageParticipantId).toBeUndefined();
 });
 
+test("get and listMine return the full prompt even if stored title is sliced", async () => {
+  const t = testConvex();
+  const alice = await insertUser(t, "alice");
+  const prompt = "saturday, outside, not dinner";
+  const plotId = await t.run(async (ctx) => {
+    const id = await ctx.db.insert("plots", {
+      prompt,
+      title: prompt.slice(0, 24),
+      status: "plotting",
+      createdBy: alice,
+      windowStart: WINDOW_START,
+      windowEnd: WINDOW_END,
+      durationMin: 120,
+      createdAt: Date.now(),
+    });
+    await ctx.db.insert("plotParticipants", {
+      plotId: id,
+      userId: alice,
+      rsvp: "invited",
+      createdAt: Date.now(),
+    });
+    return id;
+  });
+
+  const view = await asUser(t, alice).query(api.plots.get, { plotId });
+  expect(view.prompt).toBe(prompt);
+  expect(view.title).toBe(prompt);
+  expect(view.title).not.toBe("saturday, outside, not d");
+
+  const mine = await asUser(t, alice).query(api.plots.listMine, {});
+  const row = mine.find((plot) => plot._id === plotId);
+  expect(row?.title).toBe(prompt);
+});
+
 test("createFromApp honors window and durationMin", async () => {
   const t = testConvex();
   const alice = await insertUser(t, "alice");

@@ -179,7 +179,7 @@ UITabBar appearance defaults left as-is
 
 **Down on** — same, top StatusSlab lime `DOWN` / `YOU ARE DOWN` + `meta` TTL. Your chip hot.
 
-**Plots** — paper screen. Stack of StatusSlabs, `gutter` 8. Cancelled under `HISTORY`. Swipe left on locked/cancelled: hot `DELETE` under the slab.
+**Plots** — ink screen (same as Imp). displayL `PLOTS` in paper, inside the ScrollView. Stack of StatusSlabs, `gutter` 8. Cancelled under `HISTORY`. Swipe left on locked/cancelled: hot `DELETE` under the slab.
 
 **Plot detail** — ink. Header `BACK` only. StatusSlab, people squares, ImpTranscript. Bottom `AGREE`/`DECLINE` pair and/or creator `CANCEL PLOT`.
 

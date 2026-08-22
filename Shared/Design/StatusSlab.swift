@@ -60,14 +60,14 @@ public struct StatusSlab: View {
                 Text(payload)
                     .signalStyle(payloadStyle)
                     .foregroundStyle(kind.fill.typeColor)
-                    .lineLimit(iconSafe ? 2 : nil)
+                    .lineLimit(2)
                     .truncationMode(.tail)
             }
             if let meta, !meta.isEmpty {
                 Text(meta)
                     .signalStyle(.meta)
                     .foregroundStyle(kind.fill.metaColor)
-                    .lineLimit(iconSafe ? 1 : nil)
+                    .lineLimit(iconSafe ? 1 : 2)
                     .truncationMode(.tail)
             }
         }

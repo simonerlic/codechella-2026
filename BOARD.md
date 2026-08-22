@@ -57,7 +57,8 @@ Statuses: `backlog` | `ready` | `doing` | `blocked` | `review` | `done`
 | PWF-088 | Tab bar fixed height | review | ios-088 | ios | PWF-086 |
 | PWF-090 | Dev seed: Plot + Imp thread + Down friends | review | convex-090 | convex | — |
 | PWF-091 | Plots tab title below status bar | review | ios-091 | ios | — |
-| PWF-092 | Full Plot prompt, not 24-char slice | doing | ios-092 | ios | — |
+| PWF-092 | Full Plot prompt, not 24-char slice | review | ios-092 | ios | — |
+| PWF-093 | Plots tab ink + title like IMP | review | ios-093 | ios | — |
 
 v1 cards **done**. UX pass PWF-070 is done; PWF-071–077 and PWF-081 are in **review**. PWF-087 is iMessage bubble type centering + lime-on-ink `plot` icon. PWF-090 seeds fictional friends onto cloud **dev** for a one-phone demo. PWF-092 is the Plot prompt (stop the 24-character title slice). Remaining human setup: Sign in with Apple team. SHARE EVENT NAMES toggle still not added. Rebuild the phone app (and the Messages extension) to pick up these UX changes.
 
@@ -722,6 +723,21 @@ v1 cards **done**. UX pass PWF-070 is done; PWF-071–077 and PWF-081 are in **r
 
 ---
 
+### PWF-093 — Plots tab ink + title like IMP
+
+- Status: doing
+- Owner: ios-093
+- Area: ios
+- Blocked by: —
+- Files: `App/PlotsTabView.swift`, `docs/PRODUCT.md`, `docs/VISUAL_IDENTITY.md`
+- DoD:
+  - Plots tab is an ink screen. `PLOTS` is paper displayL inside the ScrollView, same padding as `IMP`.
+  - Detail opens via fullScreenCover (no NavigationStack chrome). Empty `none yet.` and `HISTORY` are paper type on ink.
+- Notes: Paper list + pinned header did not match Imp. Cancelled StatusSlabs stay ink (quiet on this screen).
+- Done notes: Plots is ink. `PLOTS` is paper displayL inside the ScrollView with the same pad as `IMP`. No NavigationStack; detail is fullScreenCover. `none yet.` / `HISTORY` are paper type. Host BUILD SUCCEEDED. Rebuild the phone app.
+
+---
+
 ### PWF-090 — Dev seed: Plot + Imp thread + Down friends
 
 - Status: review
@@ -742,7 +758,7 @@ v1 cards **done**. UX pass PWF-070 is done; PWF-071–077 and PWF-081 are in **r
 
 ### PWF-092 — Full Plot prompt, not 24-char slice
 
-- Status: doing
+- Status: review
 - Owner: ios-092
 - Area: ios
 - Blocked by: —
@@ -753,7 +769,7 @@ v1 cards **done**. UX pass PWF-070 is done; PWF-071–077 and PWF-081 are in **r
   - Height-capped slabs use tail ellipsis; Plot detail wraps the full prompt.
   - Do not edit `App/PlotsTabView.swift`, `App/PlotDetailView.swift`, or `App/ImpTabView.swift` (owned by other doing cards).
 - Notes: The 24-char cap was confused with the 24pt `title` type style. The glossary example prompt is 29 characters.
-- Done notes:
+- Done notes: Stopped `titleFromPrompt` at 24 chars. `toPlotView` now returns `prompt` as `title`, so existing "saturday, outside, not d" rows show "saturday, outside, not dinner" on list/detail/bubble without a migration. StatusSlab payload is two lines + tail ellipsis (`…`); bubble already truncated the last visible line. Host Plot screens were not edited (PWF-083 / PWF-091). 21 plots tests pass. Rebuild the app for ellipsis; deploy Convex so `get`/`listMine` send the full prompt.
 
 ---
 

@@ -77,7 +77,7 @@ Default Down TTL: **45 minutes**, refresh on each location ping while the app is
 
 ### PLOTS tab
 
-- Title: displayL `PLOTS` in ink on the paper screen — same job as `IMP` on the Imp tab.
+- Title: displayL `PLOTS` in paper on the ink screen — same implementation as `IMP` (inside the ScrollView, not a pinned header).
 - Vertical stack of StatusSlabs, newest first. No `List`.
 - Open Plots (`plotting`, `locked`) first. Cancelled Plots sit under a `HISTORY` section label on the same tab — not on IMP.
 - Each slab: the Plot prompt (the full sentence, e.g. "saturday, outside, not dinner"), status word (`PLOTTING` / `LOCKED` / `CANCELLED`), monumental time if locked ("SAT 4P"). List slabs may wrap two lines and tail-ellipsis if the prompt is longer; never a stored mid-word cut ("saturday, outside, not d").
@@ -89,7 +89,7 @@ Default Down TTL: **45 minutes**, refresh on each location ping while the app is
 ### Plot detail
 
 - Header is navigation only: `BACK`. Do not put plot-lifecycle actions in the header.
-- Top: status slab (same language as the bubble). Payload is the full prompt, or the locked/proposed time with the prompt as meta. Do not show a truncated title.
+- Top: status slab (same language as the bubble). Payload is the full prompt (or the locked/proposed time with the prompt as meta). Two title lines, then tail ellipsis — not a stored 24-character slice.
 - Next: `WHERE` — optional Place text (not coordinates). Creator edits a FieldSlab while `plotting`. Everyone else sees the sentence if set; empty is omitted. Locked SHARE includes it.
 - Next: `PEOPLE` — participant row as adjacent squares (`blockH`, radius 0). Bound people: square photo if they set one, else `avatarColor` fill + initial. `label` given name under each square (current user with no name yet: `YOU`). Unbound iMessage participants are empty ink squares with `?` and no photo. If any `?` is present, a sentence under the row: "? has not opened the app yet." We never show Apple `sub` or email. Sign in with Apple does not provide photos.
 - Then the Thread: ImpTranscript.

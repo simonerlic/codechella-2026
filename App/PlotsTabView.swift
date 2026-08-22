@@ -2,7 +2,7 @@ import Combine
 import ConvexMobile
 import SwiftUI
 
-/// PLOTS tab: paper stack of StatusSlabs, newest first. No List.
+/// PLOTS tab: ink stack of StatusSlabs, newest first. No List. Title matches IMP.
 struct PlotsTabView: View {
     @Environment(SessionController.self) private var session
     @State private var plots: [ImpPlot] = []
@@ -11,65 +11,57 @@ struct PlotsTabView: View {
     @State private var plotsCancellable: AnyCancellable?
 
     var body: some View {
-        NavigationStack {
-            VStack(alignment: .leading, spacing: 0) {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Signal.Space.gutter) {
                 Text("PLOTS")
                     .signalStyle(.displayL)
-                    .foregroundStyle(Signal.ink)
+                    .foregroundStyle(Signal.paper)
                     .padding(.horizontal, Signal.Space.pad)
                     .padding(.top, Signal.Space.pad)
-                    .padding(.bottom, Signal.Space.gutter)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Signal.paper)
-                ScrollView {
-                    VStack(alignment: .leading, spacing: Signal.Space.gutter) {
-                        if let error, !error.isEmpty {
-                            Text(error)
-                                .signalStyle(.body)
-                                .foregroundStyle(Signal.paper)
-                                .padding(Signal.Space.pad)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(Signal.hot)
-                                .clipShape(Rectangle())
-                        }
-                        if openPlots.isEmpty && historyPlots.isEmpty {
-                            Text("none yet.")
-                                .signalStyle(.body)
-                                .foregroundStyle(Signal.ink)
-                                .padding(.horizontal, Signal.Space.pad)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                        } else {
-                            ForEach(openPlots) { plot in
-                                plotButton(plot)
-                            }
-                            if !historyPlots.isEmpty {
-                                Text("HISTORY")
-                                    .signalStyle(.label)
-                                    .foregroundStyle(Signal.ink)
-                                    .padding(.horizontal, Signal.Space.pad)
-                                    .padding(.top, Signal.Space.pad)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                ForEach(historyPlots) { plot in
-                                    plotButton(plot)
-                                }
-                            }
+
+                if let error, !error.isEmpty {
+                    Text(error)
+                        .signalStyle(.body)
+                        .foregroundStyle(Signal.paper)
+                        .padding(Signal.Space.pad)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Signal.hot)
+                        .clipShape(Rectangle())
+                }
+                if openPlots.isEmpty && historyPlots.isEmpty {
+                    Text("none yet.")
+                        .signalStyle(.body)
+                        .foregroundStyle(Signal.paper)
+                        .padding(.horizontal, Signal.Space.pad)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    ForEach(openPlots) { plot in
+                        plotButton(plot)
+                    }
+                    if !historyPlots.isEmpty {
+                        Text("HISTORY")
+                            .signalStyle(.label)
+                            .foregroundStyle(Signal.paper)
+                            .padding(.horizontal, Signal.Space.pad)
+                            .padding(.top, Signal.Space.pad)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        ForEach(historyPlots) { plot in
+                            plotButton(plot)
                         }
                     }
-                    .padding(.bottom, Signal.Space.pad)
                 }
-                .scrollEdgeEffectHidden(true)
-                .scrollIndicators(.hidden)
             }
-            .safeAreaPadding(.top)
-            .navigationBarBackButtonHidden(true)
-            .toolbar(.hidden, for: .navigationBar)
-            .navigationDestination(item: $selected) { route in
-                PlotDetailView(plotId: route.id)
-            }
+            .padding(.bottom, Signal.Space.pad)
         }
+        .scrollEdgeEffectHidden(true)
+        .scrollIndicators(.hidden)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Signal.paper.ignoresSafeArea())
+        .background(Signal.ink)
         .clipShape(Rectangle())
+        .preferredColorScheme(.dark)
+        .fullScreenCover(item: $selected) { route in
+            PlotDetailView(plotId: route.id)
+        }
         .task { subscribePlots() }
         .onAppear { consumeDeepLink() }
         .onChange(of: session.pendingPlotId) { _, _ in
